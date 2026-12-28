@@ -1,0 +1,16 @@
+<UserControl x:Class="AutoReportMail.Pages.ReportsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="32,16,32,24">
+        <ListBox x:Name="Tabs" DockPanel.Dock="Top" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,0,16"
+                 ItemContainerStyle="{StaticResource TabItemStyle}" SelectionChanged="OnTab">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <ContentControl x:Name="Host" Focusable="False" />
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,52 @@
+<UserControl x:Class="AutoReportMail.Pages.ReportView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <!-- Tự động gửi -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="20,12">
+            <StackPanel>
+                <TextBlock TextTrimming="CharacterEllipsis">
+                    <Run Text="Tự động gửi" FontWeight="SemiBold" /><Run x:Name="ScheduleText" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </TextBlock>
+                <!-- Chỉ hiện khi lượt gửi tự động gần nhất có lỗi -->
+                <DockPanel x:Name="Problem" Margin="0,6,0,0" Visibility="Collapsed">
+                    <ContentControl x:Name="Chip" ContentTemplate="{StaticResource StatusChip}" Focusable="False" />
+                    <TextBlock x:Name="LastText" Style="{StaticResource Hint}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Chọn khoảng thời gian và thao tác -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,4,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <ComboBox x:Name="TablePicker" Visibility="Collapsed" Margin="0,0,8,0" SelectionChanged="OnTable" AutomationProperties.Name="Bảng" />
+                <Button x:Name="ExcelButton" Content="Mở Excel" IsEnabled="False" Click="OnExcel" />
+                <Button x:Name="TestButton" ToolTip="Một email gồm cả ba file, chỉ gửi về Gmail của bạn" Content="Gửi thử cho tôi" IsEnabled="False" Margin="8,0,0,0" Click="OnTest" />
+                <Button x:Name="SendButton" ToolTip="Một email gồm cả ba file, gửi đến mọi người nhận" Content="Gửi ngay" IsEnabled="False" Margin="8,0,0,0" Style="{DynamicResource AccentButtonStyle}" Click="OnSend" />
+            </StackPanel>
+            <StackPanel x:Name="Filter" Orientation="Horizontal">
+                <ComboBox x:Name="Preset" Width="130" SelectionChanged="OnPreset" AutomationProperties.Name="Khoảng thời gian" />
+                <DatePicker x:Name="From" Width="140" Margin="8,0,0,0" SelectedDateChanged="OnDate" AutomationProperties.Name="Từ ngày" />
+                <TextBlock Text="–" Margin="6,0" VerticalAlignment="Center" />
+                <DatePicker x:Name="To" Width="140" SelectedDateChanged="OnDate" AutomationProperties.Name="Đến ngày" />
+                <Button x:Name="ViewButton" Content="Xem báo cáo" Margin="8,0,0,0" Click="OnView" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border Style="{StaticResource Card}" Padding="1" Margin="0">
+            <DockPanel>
+                <TextBlock x:Name="Info" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="16,8" Visibility="Collapsed" />
+                <Grid>
+                    <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE9F9;" FontSize="40" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        <TextBlock Text="Chọn khoảng thời gian rồi bấm Xem báo cáo." Margin="0,14,0,0" TextAlignment="Center" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <DataGrid x:Name="Grid" Visibility="Collapsed" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                              CanUserSortColumns="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              EnableRowVirtualization="True" EnableColumnVirtualization="True" />
+                </Grid>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,21 @@
+# Kết quả build
+bin/
+obj/
+dist/
+TestResults/
+
+# Dữ liệu chạy app: có mật khẩu đã mã hóa, địa chỉ email, thông tin SQL
+data/
+config.json
+config-hong-*.json
+last-send.json
+
+# Báo cáo xuất ra
+*.xlsx
+
+# Công cụ
+.vs/
+.vscode/
+.idea/
+*.user
+*.log

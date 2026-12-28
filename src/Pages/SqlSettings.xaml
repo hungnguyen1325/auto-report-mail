@@ -1,0 +1,29 @@
+<UserControl x:Class="AutoReportMail.Pages.SqlSettings" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <TextBlock Text="Kết nối SQL" Style="{StaticResource CardTitle}" />
+            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="App chỉ xem dữ liệu, không thêm, sửa hay xóa. Nên dùng tài khoản SQL chỉ có quyền xem." />
+            <TextBlock Text="Máy chủ SQL Server" Style="{StaticResource Label}" />
+            <TextBox x:Name="Server" AutomationProperties.Name="Máy chủ" />
+            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Ví dụ: 192.168.1.10  hoặc  192.168.1.10,1433  hoặc  TENMAY\SQLEXPRESS" />
+            <TextBlock Text="Tên database" Style="{StaticResource Label}" />
+            <TextBox x:Name="Database" AutomationProperties.Name="Database" />
+            <TextBlock Text="Đăng nhập bằng" Style="{StaticResource Label}" />
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="SqlAuth" Content="Tài khoản SQL" GroupName="Auth" Checked="OnAuth" />
+                <RadioButton x:Name="WindowsAuth" Content="Tài khoản Windows" GroupName="Auth" Margin="24,0,0,0" Checked="OnAuth" />
+            </StackPanel>
+            <StackPanel x:Name="Login">
+                <TextBlock Text="Tài khoản" Style="{StaticResource Label}" />
+                <TextBox x:Name="User" AutomationProperties.Name="Tài khoản" />
+                <TextBlock Text="Mật khẩu" Style="{StaticResource Label}" />
+                <PasswordBox x:Name="Password" AutomationProperties.Name="Mật khẩu" />
+                <TextBlock x:Name="Saved" Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Đã lưu mật khẩu, để trống nếu không đổi." />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                <Button x:Name="CheckButton" Content="Lưu và kiểm tra" Style="{DynamicResource AccentButtonStyle}" Click="OnCheck" />
+                <Button Content="Chỉ lưu" Margin="8,0,0,0" Click="OnSave" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

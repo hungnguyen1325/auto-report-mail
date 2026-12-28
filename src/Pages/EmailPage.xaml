@@ -1,0 +1,36 @@
+<UserControl x:Class="AutoReportMail.Pages.EmailPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="32,24,32,20">
+            <Button DockPanel.Dock="Right" Content="Lưu" Style="{DynamicResource AccentButtonStyle}" Padding="24,6"
+                    VerticalAlignment="Center" Click="OnSave" />
+            <TextBlock Text="Email" Style="{StaticResource PageTitle}" />
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="32,0,32,24">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Người nhận" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Mỗi lần gửi là một email gồm 3 file: bán hàng, trả hàng, sổ quỹ. Tiêu đề và nội dung tự động." />
+                        <TextBlock Text="Email nhận báo cáo" Style="{StaticResource Label}" />
+                        <TextBox x:Name="To" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="56" AutomationProperties.Name="Người nhận" />
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Nhiều email thì ngăn cách bằng dấu phẩy hoặc xuống dòng." />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Lịch gửi tự động" Style="{StaticResource CardTitle}" />
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" TextWrapping="Wrap" Text="Luôn gửi báo cáo của ngày hôm đó. Muốn gửi khoảng thời gian khác, vào trang Báo cáo, chọn ngày rồi bấm Gửi ngay." />
+                        <TextBlock Text="Giờ gửi" Style="{StaticResource Label}" />
+                        <WrapPanel x:Name="TimeRows" />
+                        <Button Content="+ Thêm giờ gửi" Click="OnAddTime" />
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0" Text="Mỗi khung giờ gửi một email, số liệu tính từ đầu ngày đến lúc gửi." />
+                        <TextBlock Text="Ngày gửi" Style="{StaticResource Label}" />
+                        <StackPanel x:Name="DayButtons" Orientation="Horizontal" />
+                        <CheckBox x:Name="SkipEmpty" Content="Không đính kèm báo cáo trống (cả ba đều trống thì không gửi)" Margin="0,14,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
